@@ -1,0 +1,129 @@
+/* Estilos personalizados e animações */
+        body {
+            font-family: 'Roboto', sans-serif;
+            /* Aplica a fonte Roboto como padrão */
+            background-image: url('https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?q=80&w=1935&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Animação para o resultado aparecer suavemente */
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.6s ease-out;
+        }
+
+        /* Estilo e animação para as nuvens de fundo */
+        .cloud {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, #fff 60%, transparent 100%);
+            border-radius: 50%;
+            opacity: 0.2;
+            /* Opacidade reduzida para um efeito mais sutil */
+            filter: blur(10px);
+            /* Aumenta o desfoque para maior realismo */
+            animation: move-clouds linear infinite;
+            pointer-events: none;
+            /* Garante que as nuvens não interfiram com o conteúdo */
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, #fff 60%, transparent 100%);
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 80%;
+            height: 80%;
+            top: -40%;
+            left: -20%;
+        }
+
+        .cloud::after {
+            width: 70%;
+            height: 70%;
+            top: -30%;
+            left: 40%;
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 100px;
+            top: 10%;
+            left: -25%;
+            animation-duration: 75s;
+        }
+
+        .cloud-2 {
+            width: 250px;
+            height: 130px;
+            top: 30%;
+            left: -30%;
+            animation-duration: 90s;
+            animation-delay: -10s;
+        }
+
+        .cloud-3 {
+            width: 200px;
+            height: 110px;
+            top: 65%;
+            left: -20%;
+            animation-duration: 80s;
+            animation-delay: -20s;
+        }
+
+        .cloud-4 {
+            width: 150px;
+            height: 90px;
+            top: 80%;
+            left: -20%;
+            animation-duration: 65s;
+            animation-delay: -5s;
+        }
+
+        .cloud-5 {
+            width: 220px;
+            height: 120px;
+            top: 5%;
+            right: -25%;
+            /* Nuvens também à direita */
+            animation-name: move-clouds-reverse;
+            animation-duration: 85s;
+        }
+
+        /* Animação das nuvens da esquerda para a direita */
+        @keyframes move-clouds {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(130vw);
+            }
+        }
+
+        /* Animação das nuvens da direita para a esquerda */
+        @keyframes move-clouds-reverse {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-130vw);
+            }
+        }

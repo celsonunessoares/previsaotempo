@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Previsão do Tempo</title>
+    <!-- Carrega o Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a fonte Roboto do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Vincula ao seu arquivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center text-white relative overflow-hidden p-4">
+
+    <!-- Camada para as nuvens animadas -->
+    <div class="absolute inset-0 -z-10 overflow-hidden">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        <div class="cloud cloud-5"></div>
+    </div>
+
+    <!-- Card principal da aplicação -->
+    <div
+        class="backdrop-blur-xl bg-white/20 text-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-md border border-white/30 transition transform hover:scale-[1.02]">
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-center mb-6 drop-shadow-lg text-yellow-300 whitespace-nowrap">
+            🌦️ Previsão do Tempo
+        </h1>
+
+        <!-- Formulário de busca -->
+        <div class="flex flex-col sm:flex-row gap-2 mb-6">
+            <input id="city" type="text" placeholder="Digite a cidade..."
+                class="flex-1 px-4 py-2 rounded-xl border border-white/30 bg-white/20 placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white transition" />
+            <button onclick="buscarClima()"
+                class="bg-yellow-400/80 hover:bg-yellow-400 text-gray-800 px-6 py-2 rounded-xl font-bold transition backdrop-blur-sm shadow-md">
+                Buscar
+            </button>
+        </div>
+
+        <!-- Área para exibir o resultado -->
+        <div id="resultado" class="text-center transition min-h-[150px] flex items-center justify-center">
+            <p class="text-white/80">Digite uma cidade para começar.</p>
+        </div>
+
+    </div>
+
+    <!-- Vincula ao seu arquivo de script JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
